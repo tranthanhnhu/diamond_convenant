@@ -1,0 +1,26 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0A0A0F"/>
+      <stop offset="1" stop-color="#12131A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.7" cy="0.2" r="0.8">
+      <stop stop-color="#7C5CFF" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mg" x1="80" y1="220" x2="180" y2="320" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9375FF"/>
+      <stop offset="1" stop-color="#6039F5"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <circle cx="130" cy="270" r="46" stroke="url(#mg)" stroke-width="6" opacity="0.5"/>
+  <path d="M116 250c-11 3.6-18 12.7-18 21.3 0 10.7 9.5 18.7 21 18.7" stroke="#3FE0C5" stroke-width="8" stroke-linecap="round"/>
+  <path d="M144 290c11-3.6 18-12.7 18-21.3 0-10.7-9.5-18.7-21-18.7" stroke="url(#mg)" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="130" cy="270" r="10" fill="url(#mg)"/>
+  <text x="200" y="285" font-family="sans-serif" font-size="52" font-weight="700" fill="#E7E8EE">Covenant</text>
+  <text x="82" y="400" font-family="sans-serif" font-size="60" font-weight="700" fill="#E7E8EE">Spend the least</text>
+  <text x="82" y="470" font-family="sans-serif" font-size="60" font-weight="700" fill="#9375FF">that still succeeds.</text>
+  <text x="84" y="540" font-family="sans-serif" font-size="26" fill="#9BA0AE">A microkernel AI agent that works under a budget and a contract.</text>
+</svg>

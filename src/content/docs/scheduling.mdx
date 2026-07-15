@@ -1,0 +1,31 @@
+---
+title: Scheduling
+description: Recurring and one-time scheduled work with cron.
+---
+
+Covenant runs jobs on a schedule through a built-in scheduler with a cron reader.
+
+## Add a job
+
+```sh
+covenant cron add "0 8 * * *" -m "Summarize overnight GitHub issues"
+covenant cron add "*/30 * * * *" --agent watcher -m "Check the deploy status"
+```
+
+## Manage jobs
+
+```sh
+covenant cron list
+covenant cron show <id>
+covenant cron remove <id>
+```
+
+## Budgets for scheduled work
+
+Give scheduled jobs a tight budget and tier range so they never run away overnight. See
+[Channel Budgets](/docs/channel-budgets) for the `cron` channel example.
+
+<Callout type="warning">
+Scheduled jobs run unattended. Prefer `on_breach = "stop"` in their contracts so they
+never escalate cost without a human present.
+</Callout>

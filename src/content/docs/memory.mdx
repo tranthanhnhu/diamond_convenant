@@ -1,0 +1,34 @@
+---
+title: Memory
+description: Durable memory with local keyword and semantic recall.
+---
+
+Covenant remembers useful context between sessions using a main `MEMORY.md` file plus
+dated notes in Markdown. It recalls preferences, project notes, and task traces without
+forcing every old transcript into the active prompt.
+
+## Search modes
+
+- **Keyword** — SQLite full-text search.
+- **Semantic** — `sqlite-vec` powered by on-device ONNX embeddings, so memory never
+  leaves your machine. You can switch embeddings to OpenAI or Ollama.
+
+```sh
+covenant memory search "deployment steps"
+covenant memory add "Prefers pnpm over npm"
+```
+
+## Optional behaviors
+
+- **Retention** — older memories can slowly fade.
+- **Dream mode** — an opt-in pass that cleans up and merges memories.
+
+```sh
+covenant configure memory-embedding
+covenant memory flush --status
+```
+
+<Callout type="tip">
+Semantic recall runs locally by default. No memory content is sent to a remote model
+unless you explicitly choose a remote embedding provider.
+</Callout>

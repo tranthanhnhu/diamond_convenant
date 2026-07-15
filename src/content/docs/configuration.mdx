@@ -1,0 +1,60 @@
+---
+title: Configuration
+description: Configure providers, router, search, channels, memory, and permissions.
+---
+
+Configuration lives in a TOML file and is resolved from a fixed order of locations.
+Secrets are passed as environment variable names, never inline.
+
+## First-run setup
+
+```sh
+covenant onboard              # full interactive wizard
+covenant onboard --if-needed  # safe to re-run; does nothing if set up
+covenant onboard --minimal    # provider only
+covenant onboard status       # show every section, change nothing
+```
+
+## Change one section
+
+```sh
+covenant configure provider --provider openai --model gpt-4o --api-key-env OPENAI_API_KEY
+covenant configure router   --router recommended
+covenant configure search   --search-provider brave --api-key-env BRAVE_SEARCH_API_KEY
+covenant configure channels
+```
+
+Sections: `provider`, `router`, `channels`, `search`, `image-generation`,
+`memory-embedding`.
+
+## Example file
+
+```toml
+[provider]
+name        = "openrouter"
+model       = "auto"
+api_key_env = "OPENROUTER_API_KEY"
+
+[router]
+strategy = "recommended"
+
+[memory]
+embedding = "onnx-local"
+
+[auth]
+mode = "token"
+```
+
+## Environment variables
+
+Runtime settings use the `COVENANT_*` convention with nested sections as
+`COVENANT_SECTION__FIELD`:
+
+```sh
+export COVENANT_ROUTER__STRATEGY=llm_judge
+```
+
+<Callout type="note">
+Secret values set as environment variables always take precedence over anything in a
+config file.
+</Callout>

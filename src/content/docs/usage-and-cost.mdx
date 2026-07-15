@@ -1,0 +1,29 @@
+---
+title: Usage & Cost
+description: Token usage, estimated cost, and the cost investigation workflow.
+---
+
+Covenant tracks token usage and estimated cost for every turn and session, and rolls
+them into cost-per-success metrics and receipts.
+
+## Quick reports
+
+```sh
+covenant cost                  # recent spend summary
+covenant cost --session <id>   # one session in detail
+covenant cost --by provider    # group by provider
+covenant cost --by channel     # group by channel
+```
+
+## Investigating a spike
+
+1. Run `covenant cost --by session` to find the expensive sessions.
+2. Open a receipt with `covenant cost receipt <id>` to see where spend went.
+3. Look for escalations — a turn that climbed to a higher tier and why.
+4. Tighten the [contract](/docs/outcome-contracts) or
+   [channel budget](/docs/channel-budgets) if needed.
+
+<Callout type="tip">
+Cost figures are estimates based on model pricing. Receipts show the tier, escalations,
+and tool calls that produced each number.
+</Callout>

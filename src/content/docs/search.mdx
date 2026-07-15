@@ -1,0 +1,27 @@
+---
+title: Web Search
+description: Bring fresh external context into any turn.
+---
+
+Covenant can pull fresh external context into a turn through a configured search
+provider, then fetch and extract page content safely.
+
+## Configure search
+
+```sh
+covenant configure search \
+  --search-provider brave \
+  --api-key-env BRAVE_SEARCH_API_KEY
+```
+
+Supported providers include Brave and DuckDuckGo.
+
+## Safe fetching
+
+Page fetches block unsafe internal-network requests (SSRF protection) and extract
+readable content rather than raw HTML.
+
+<Callout type="warning">
+Search and fetch are tools like any other — they run behind the sandbox and can require
+approval depending on your permission posture.
+</Callout>

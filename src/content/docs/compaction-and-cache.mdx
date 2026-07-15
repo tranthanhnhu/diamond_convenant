@@ -1,0 +1,24 @@
+---
+title: Compaction & Cache
+description: Keep long sessions focused and prompt-cache reuse high.
+---
+
+Long sessions accumulate context. Covenant compacts older turns into summaries while
+preserving recent task state, so prompts stay focused and cheap.
+
+## Compaction lifecycle
+
+1. As a session grows, older turns are summarized.
+2. Recent task state and the active workstream are preserved verbatim.
+3. Compaction events are reported so you can see when and why it happened.
+
+## Prompt-cache continuity
+
+Covenant orders context to maximize provider prompt-cache reuse across turns. The router
+guardrails (anti-downgrade, sticky tier) also protect cache continuity by avoiding
+needless model switches mid-workstream.
+
+<Callout type="tip">
+Combined with [tool compression](/docs/tool-compression), compaction keeps even
+multi-hour sessions inside a small, cache-friendly context window.
+</Callout>

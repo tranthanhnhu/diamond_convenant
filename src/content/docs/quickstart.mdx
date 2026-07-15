@@ -1,0 +1,97 @@
+---
+title: Quickstart
+description: Install Covenant, connect a provider, start the gateway, and run your first budget-bound turn.
+---
+
+Covenant is a token-efficient agent runtime for the terminal, a local Web UI, and
+messaging channels. This guide takes you from zero to your first completed turn.
+
+## Prerequisites
+
+Covenant installs into an isolated environment and manages its own Python, so you do
+not need Python set up in advance. You only need `uv`.
+
+| Requirement | Notes |
+| --- | --- |
+| `uv` | Installs and runs Covenant in its own tool environment |
+| A provider key | OpenRouter, OpenAI, Anthropic, or any supported backend |
+| Python 3.12+ | Managed automatically by `uv` |
+
+## 1. Install uv
+
+```sh
+curl -LsSf https://astral.sh/uv/install.sh | sh
+. "$HOME/.local/bin/env"
+```
+
+On Windows PowerShell:
+
+```powershell
+powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
+$env:Path = "$env:USERPROFILE\.local\bin;" + $env:Path
+```
+
+## 2. Install Covenant
+
+```sh
+uv tool install --python 3.12 "covenant[recommended]"
+```
+
+The `recommended` profile pulls the on-device router and the local memory stack
+(ONNX runtime, tokenizers, and the ML router dependencies).
+
+<Callout type="note">
+Set `COVENANT_INSTALL_PROFILE=core` to skip the router dependencies for a smaller
+install. You can enable routing later.
+</Callout>
+
+## 3. Connect a provider
+
+```sh
+covenant onboard
+```
+
+Or run it non-interactively by passing the name of an environment variable that holds
+your key (never the key itself):
+
+```sh
+export OPENROUTER_API_KEY="sk-..."
+covenant onboard --provider openrouter --api-key-env OPENROUTER_API_KEY
+```
+
+## 4. Run the gateway
+
+```sh
+covenant gateway run
+# → http://127.0.0.1:18791/control/
+```
+
+You should see:
+
+```txt
+✓ gateway live on 127.0.0.1:18791
+✓ router: recommended (on-device)
+✓ memory + embeddings ready
+```
+
+## 5. Run your first turn
+
+```sh
+covenant chat
+# or a single one-shot turn:
+covenant agent -m "Summarize the README in this folder"
+```
+
+Every turn is routed to the cheapest capable model, verified, and recorded with a
+cost receipt.
+
+<Callout type="tip">
+Add a budget to any run with `--max-usd`. Covenant will stop or escalate before it
+breaks the ceiling. See [Outcome Contracts](/docs/outcome-contracts).
+</Callout>
+
+## Next steps
+
+- [Configuration](/docs/configuration) — providers, router, search, channels, memory.
+- [Covenant Router](/docs/router) — how each turn earns the right model.
+- [Cost & Receipts](/docs/cost-and-receipts) — prove what you saved.

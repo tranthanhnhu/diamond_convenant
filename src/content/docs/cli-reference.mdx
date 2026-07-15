@@ -1,0 +1,58 @@
+---
+title: CLI Reference
+description: Covenant command groups and common workflows.
+---
+
+Run `covenant --help` or `covenant <group> --help` for full details. The most common
+groups are listed below.
+
+## Core
+
+```sh
+covenant onboard            # first-run setup wizard
+covenant chat               # interactive terminal chat
+covenant agent -m "..."     # single-turn run; good for scripts
+covenant doctor             # health checks and fixes
+```
+
+## Gateway
+
+```sh
+covenant gateway run
+covenant gateway start --json
+covenant gateway restart
+covenant gateway stop
+```
+
+## Cost & contracts
+
+```sh
+covenant cost                       # recent spend
+covenant cost receipt <id> --pdf    # export a receipt
+covenant agent -m "..." --max-usd 0.25 --done-when "pytest -q"
+```
+
+## Sessions & agents
+
+```sh
+covenant sessions list
+covenant sessions resume <id>
+covenant agents create researcher --workspace ./research
+```
+
+## Channels, providers, models
+
+```sh
+covenant channels status slack --json
+covenant providers list
+covenant models list --json
+```
+
+## Memory, skills, cron, migrate
+
+```sh
+covenant memory search "deploy steps"
+covenant skills list
+covenant cron add "0 8 * * *" -m "Morning summary"
+covenant migrate --source openclaw --apply
+```

@@ -1,0 +1,41 @@
+---
+title: Operations
+description: Sessions, cron, usage, diagnostics, migration, and MCP operations.
+---
+
+This page collects the operational command groups for running Covenant day to day.
+
+## Command groups
+
+| Group | Purpose |
+| --- | --- |
+| `sessions` | List, resume, export, abort, and delete sessions |
+| `cron` | Schedule recurring and one-time work |
+| `cost` | Usage, receipts, and spend investigation |
+| `doctor` | Health checks and fixes |
+| `diagnostics` | Capture turn diagnostics |
+| `migrate` | Import data from other agents |
+| `mcp-server` | Run Covenant as an MCP server |
+| `channels` | Configure and check messaging channels |
+
+## Migrating in
+
+If you have data from another agent runtime, dry-run first, then apply:
+
+```sh
+covenant migrate --source openclaw --json     # dry run report
+covenant migrate --source openclaw --apply
+```
+
+## Install inventory
+
+```sh
+covenant doctor --json     # environment and readiness
+covenant providers list    # configured providers
+covenant skills list       # available skills
+```
+
+<Callout type="tip">
+Start any troubleshooting session with `covenant doctor` — it points at the exact
+section that needs attention.
+</Callout>

@@ -1,0 +1,30 @@
+---
+title: MCP Server
+description: Use Covenant as an MCP tool for MCP-capable clients, and connect external MCP tools.
+---
+
+Covenant speaks the Model Context Protocol (MCP) in both directions: it can use external
+MCP tools, and it can act as an MCP server for other MCP-capable clients.
+
+## Run as an MCP server
+
+```sh
+covenant mcp-server run
+```
+
+This exposes Covenant's runtime — routing, tools, memory — to any MCP client. The MCP
+server bridge requires the `mcp` extra:
+
+```sh
+uv tool install --python 3.12 "covenant[recommended,mcp]"
+```
+
+## Use external MCP tools
+
+Covenant can register external MCP servers and call their tools inside a turn, subject to
+the same sandbox and approval policy as built-in tools.
+
+<Callout type="note">
+MCP tools are treated like any other tool: they run behind the sandbox and can require
+approval based on your permission posture.
+</Callout>

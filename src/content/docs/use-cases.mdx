@@ -1,0 +1,51 @@
+---
+title: Use Cases & Recipes
+description: Task-oriented recipes for common goals with Covenant.
+---
+
+Covenant fits interactive terminal work, one-shot automation, and always-on channel
+agents. Here are common starting points.
+
+## Interactive coding
+
+```sh
+covenant chat
+```
+
+Use this for exploratory work where you want to steer the agent turn by turn.
+
+## One-shot automation
+
+```sh
+covenant agent -m "Summarize this repo and list what to test" --max-usd 0.10
+```
+
+Great for CI-like runs and scripts. The `--max-usd` flag attaches a budget.
+
+## Make the tests pass
+
+```sh
+covenant agent -m "Fix failing tests in ./api" \
+  --done-when "pytest -q" --on-breach escalate
+```
+
+See [Outcome Contracts](/docs/outcome-contracts) for the full contract syntax.
+
+## Scheduled research
+
+```sh
+covenant cron add "0 8 * * *" -m "Summarize overnight GitHub issues"
+```
+
+See [Scheduling](/docs/scheduling).
+
+## Team assistant in chat
+
+Connect a channel, give it a budget, and let it help where your team already works.
+
+```sh
+covenant configure channels
+covenant channels status slack --json
+```
+
+See [Channels](/docs/channels) and [Channel Budgets](/docs/channel-budgets).

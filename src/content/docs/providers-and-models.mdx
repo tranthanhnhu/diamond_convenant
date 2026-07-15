@@ -1,0 +1,39 @@
+---
+title: Providers & Models
+description: One schema for 20+ LLM providers, with a primary and fallbacks.
+---
+
+Point Covenant at the backend that fits the work. Switching providers never requires
+application code changes — one schema covers them all.
+
+## Supported providers
+
+OpenRouter (default), OpenAI, Anthropic, Gemini, DeepSeek, DashScope/Qwen, Ollama,
+MiniMax, Mistral, Groq, Zhipu, SiliconFlow, vLLM, LM Studio, and more.
+
+## Configure a provider
+
+```sh
+covenant configure provider \
+  --provider anthropic \
+  --model claude-sonnet \
+  --api-key-env ANTHROPIC_API_KEY
+```
+
+## Primary and fallbacks
+
+Covenant selects a primary provider with backups ready if a call fails. Fallback happens
+automatically and is recorded in the receipt.
+
+## Inspect models
+
+```sh
+covenant providers list
+covenant models list --json
+covenant models show gpt-4o
+```
+
+<Callout type="note">
+Tiers from the [router](/docs/router) map to concrete provider profiles. You control
+which model backs each tier.
+</Callout>

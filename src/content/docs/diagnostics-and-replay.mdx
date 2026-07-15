@@ -1,0 +1,39 @@
+---
+title: Diagnostics & Replay
+description: Inspect a turn after it runs and replay it read-only.
+---
+
+When a turn behaves unexpectedly, diagnostics and replay let you inspect exactly what
+happened without re-running anything with side effects.
+
+## Diagnostics
+
+```sh
+covenant doctor --json
+covenant diagnostics capture <session-id>
+```
+
+Diagnostics collect provider config, router decisions, tool calls, and timing for a
+turn.
+
+## Read-only replay
+
+Replay reconstructs a past turn — the prompt, the router decision, the tool calls, and
+the response — without executing tools again.
+
+```sh
+covenant sessions resume <id> --replay
+```
+
+## Time-travel
+
+Fork from a point in a session to try a different branch without losing the original:
+
+```sh
+covenant sessions fork <id> --at <turn>
+```
+
+<Callout type="note">
+Replay is read-only. It never runs tools or spends tokens; it reconstructs from stored
+session data.
+</Callout>

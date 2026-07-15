@@ -1,0 +1,31 @@
+---
+title: Durable Agents
+description: Named identities with their own workspace and defaults.
+---
+
+A durable agent is a named identity with its own workspace folder and default settings.
+Use them for recurring workstreams that should keep their context and files separate.
+
+## Create and use
+
+```sh
+covenant agents create researcher --workspace ./research
+covenant agents list
+covenant agent --agent researcher -m "Collect this week's papers"
+```
+
+## What an agent carries
+
+- Its own workspace directory.
+- Default provider, router, and permission settings.
+- Its own memory scope and session history.
+
+## Subagents
+
+An agent can spawn smaller subagent helpers, up to a limited depth, to divide a task.
+Subagent work rolls up into the parent's session and receipt.
+
+<Callout type="note">
+Durable agents pair well with [Scheduling](/docs/scheduling) for always-on, workspace-
+scoped jobs.
+</Callout>

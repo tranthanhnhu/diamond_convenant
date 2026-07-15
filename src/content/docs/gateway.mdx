@@ -1,0 +1,52 @@
+---
+title: Gateway
+description: The local server that every Covenant surface connects to — lifecycle, host/port, and health.
+---
+
+The gateway is a local server that every surface — Web UI, CLI, and channels — connects
+to. It manages sessions, approvals, scheduling, and budgets, and drives the shared turn
+loop.
+
+## Lifecycle
+
+```sh
+covenant gateway run       # run in this terminal at 127.0.0.1:18791
+covenant gateway start     # run in the background, wait until healthy
+covenant gateway restart   # apply new config
+covenant gateway stop
+```
+
+Open the control console at [http://127.0.0.1:18791/control/](http://127.0.0.1:18791/control/).
+
+## Host and port
+
+```sh
+covenant gateway run --listen 0.0.0.0 --port 18791
+```
+
+<Callout type="warning">
+Do not bind to `0.0.0.0` with `auth mode = "none"`. Set up token login first, then open
+the port in your firewall.
+</Callout>
+
+## Health
+
+```sh
+covenant doctor
+covenant doctor --json
+```
+
+`/health` and `/healthz` are liveness checks. `covenant doctor` and the Web UI Health
+page check provider setup, memory, search, channels, sandbox posture, and routing, and
+suggest fixes.
+
+## Config resolution
+
+Covenant reads the first config it finds:
+
+1. `COVENANT_GATEWAY_CONFIG_PATH`
+2. `./covenant.toml`
+3. `~/.covenant/config.toml`
+4. Built-in defaults
+
+Secret values from environment variables always win over file values.

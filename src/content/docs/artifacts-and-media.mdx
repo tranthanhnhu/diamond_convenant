@@ -1,0 +1,29 @@
+---
+title: Artifacts & Media
+description: Generated files, documents, images, PDF, and text-to-speech.
+---
+
+Covenant can produce files as first-class artifacts: documents, spreadsheets, slides,
+PDFs, images, and audio. Artifacts are stored with the session and can be delivered
+through any surface.
+
+## What it can create
+
+- Spreadsheets (`xlsx`), documents (`docx`), slides (`pptx`), and PDFs.
+- Generated images.
+- Text-to-speech audio.
+
+## Working with artifacts
+
+```sh
+covenant sessions show <id>            # lists artifacts
+covenant sessions export <id> --format md
+```
+
+In chat channels, artifacts are delivered as file attachments. In the Web UI they appear
+in the session's artifact panel.
+
+<Callout type="note">
+Artifact generation runs through the sandbox and respects your permission posture, just
+like any other tool.
+</Callout>

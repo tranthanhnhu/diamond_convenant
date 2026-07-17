@@ -35,7 +35,7 @@
   <path d="M600 364 L600 420" stroke="url(#violet)" stroke-width="2" opacity="0.6"/>
   <text x="48" y="448" fill="#6C7182" font-family="system-ui,sans-serif" font-size="11" letter-spacing="0.2em">EXECUTION</text>
   <rect x="120" y="464" width="340" height="96" rx="14" stroke="#23252F" fill="#12131A"/>
-  <text x="290" y="500" fill="#E7E8EE" font-family="system-ui,sans-serif" font-size="15" font-weight="600" text-anchor="middle">Covenant Router</text>
+  <text x="290" y="500" fill="#E7E8EE" font-family="system-ui,sans-serif" font-size="15" font-weight="600" text-anchor="middle">BudgetAI Router</text>
   <text x="290" y="528" fill="#6C7182" font-family="system-ui,sans-serif" font-size="11" text-anchor="middle">OpenRouter · OpenAI · Anthropic · Ollama</text>
   <rect x="500" y="464" width="340" height="96" rx="14" stroke="#23252F" fill="#12131A"/>
   <text x="670" y="500" fill="#E7E8EE" font-family="system-ui,sans-serif" font-size="15" font-weight="600" text-anchor="middle">Tools + Sandbox</text>

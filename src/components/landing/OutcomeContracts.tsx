@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Target, Wallet, FileCheck, OctagonAlert } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -48,7 +49,17 @@ export function OutcomeContracts() {
           </div>
         </div>
 
-        <Reveal delay={0.1}>
+        <Reveal delay={0.1} className="relative">
+          <div className="pointer-events-none absolute -right-4 -top-8 hidden w-32 opacity-90 lg:block">
+            <Image
+              src="/images/spot-contract.png"
+              alt=""
+              width={256}
+              height={256}
+              className="h-auto w-full"
+              aria-hidden
+            />
+          </div>
           <div className="rounded-2xl border border-line bg-surface/60 p-1.5 shadow-card">
             <div className="rounded-xl bg-[#0c0d13] p-5">
               <div className="flex items-center justify-between border-b border-line pb-3">

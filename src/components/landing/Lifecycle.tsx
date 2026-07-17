@@ -13,7 +13,7 @@ export function Lifecycle() {
         />
         <Reveal className="mt-12 overflow-hidden rounded-2xl border border-line bg-surface/50 p-2 shadow-card">
           <Image
-            src="/images/lifecycle.svg"
+            src="/images/lifecycle.png"
             alt="Covenant message lifecycle: User through Channel, Gateway, Agent, Router, Verify, Tools, Receipt, then Reply"
             width={1024}
             height={576}

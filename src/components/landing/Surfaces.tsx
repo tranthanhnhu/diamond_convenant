@@ -67,7 +67,7 @@ export function Surfaces() {
 
         <Reveal delay={0.15} className="mt-6 overflow-hidden rounded-2xl border border-line bg-surface/50 p-2 shadow-card">
           <Image
-            src="/images/architecture.svg"
+            src="/images/architecture.png"
             alt="Covenant architecture: clients connect to gateway, then router and sandboxed tools"
             width={960}
             height={600}

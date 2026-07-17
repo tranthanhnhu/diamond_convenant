@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Receipt, PiggyBank, Gauge } from "lucide-react";
@@ -21,7 +22,19 @@ export function CostSuccess() {
 
         <div className="mt-14 grid gap-4 md:grid-cols-3">
           {metrics.map((m, i) => (
-            <Reveal key={m.label} delay={i * 0.08} className="card text-center">
+            <Reveal key={m.label} delay={i * 0.08} className="card relative text-center">
+              {i === 1 && (
+                <div className="pointer-events-none absolute -right-3 -top-3 hidden h-16 w-16 opacity-80 md:block">
+                  <Image
+                    src="/images/spot-dial.png"
+                    alt=""
+                    width={64}
+                    height={64}
+                    className="h-full w-full object-contain"
+                    aria-hidden
+                  />
+                </div>
+              )}
               <m.icon className="mx-auto h-7 w-7 text-mint" />
               <div className="mt-4 font-mono text-4xl font-semibold text-mint">{m.value}</div>
               <div className="mt-1 text-sm font-medium text-ink">{m.label}</div>
@@ -30,7 +43,17 @@ export function CostSuccess() {
           ))}
         </div>
 
-        <Reveal delay={0.1} className="mx-auto mt-8 max-w-2xl">
+        <Reveal delay={0.1} className="relative mx-auto mt-8 max-w-2xl">
+          <div className="pointer-events-none absolute -left-6 top-1/2 hidden w-28 -translate-y-1/2 opacity-80 lg:block">
+            <Image
+              src="/images/spot-receipt.png"
+              alt=""
+              width={224}
+              height={224}
+              className="h-auto w-full"
+              aria-hidden
+            />
+          </div>
           <div className="rounded-2xl border border-line bg-surface/60 p-1.5 shadow-card">
             <div className="rounded-xl bg-[#0c0d13] p-5 font-mono text-[13px] leading-relaxed">
               <div className="flex items-center justify-between border-b border-line pb-3 text-faint">
